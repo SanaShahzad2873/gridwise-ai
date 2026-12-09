@@ -1,0 +1,27 @@
+{
+  "features": [
+    "kwh",
+    "deviation",
+    "log_ratio",
+    "hour"
+  ],
+  "train_end": "2009-06-30",
+  "levels_percentile": {
+    "low": 99,
+    "balanced": 95,
+    "high": 90
+  },
+  "thresholds": {
+    "low": 0.6594101925610524,
+    "balanced": 0.5837003794303486,
+    "high": 0.5447795331784323
+  },
+  "default_level": "balanced",
+  "synthetic_test": {
+    "spike_caught_pct": 72,
+    "drop_caught_pct": 40,
+    "normal_hours_flagged_pct": 2.44,
+    "alerts_per_day": 0.59
+  },
+  "note": "Evaluation uses synthetic injected anomalies, not real labeled anomalies. Trained on French household data (UCI), not validated for Pakistani households."
+}
