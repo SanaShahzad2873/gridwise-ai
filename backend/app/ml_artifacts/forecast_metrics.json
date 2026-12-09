@@ -70,5 +70,17 @@
       "MAPE %": 43.5
     }
   },
-  "data_note": "Trained on French household data (UCI). Not validated for Pakistani households."
+  "data_note": "Trained on French household data (UCI). Not validated for Pakistani households.",
+  "recursive_backtest_2010": {
+    "24h": {
+      "mae_kwh_per_hour": 0.455,
+      "baseline_mae_kwh_per_hour": 0.576,
+      "n_windows": 274
+    },
+    "7d": {
+      "mae_kwh_per_hour": 0.483,
+      "baseline_mae_kwh_per_hour": 0.583,
+      "n_windows": 37
+    }
+  }
 }
