@@ -105,10 +105,11 @@ def get_consumption(days: int) -> dict:
         "peak_hour": peak_hour,
         "segments": segments,
     "segmentation_note": (
-            "Segments are named from cluster statistics (k=4) learned on 2006 to June 2009 data. "
-            "They describe the shape of a day (when usage happens) as well as its size, so a "
-            "day's label may not match its total kWh. "
-            f"Cluster separation is weak (silhouette {sil}); treat segments as a rough guide."
+            "Segments are named from cluster statistics (k=4) learned on 2006 to June 2009 data, "
+            "using total daily kWh and the share of usage between 18:00 and 22:59. "
+            "Days near a group boundary can get a label that does not match their total "
+            "(for example, a day with a very low evening share can be labelled Low). "
+            f"Cluster separation is modest (silhouette {sil}); treat segments as a rough guide."
         ),
         "disclaimer": DISCLAIMER,
     }
