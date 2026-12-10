@@ -1,6 +1,10 @@
 {
   "features": [
     "total_kwh",
+    "peak_share"
+  ],
+  "reported_features": [
+    "total_kwh",
     "peak_share",
     "morning_share",
     "night_share",
@@ -8,49 +12,49 @@
   ],
   "k": 4,
   "names": {
-    "1": "Low consumption",
-    "3": "Moderate consumption",
+    "3": "Low consumption",
+    "1": "Moderate consumption",
     "0": "Peak-hour heavy",
     "2": "High consumption"
   },
-  "silhouette_k4": 0.238,
+  "silhouette_k4": 0.336,
   "profiles": {
     "Peak-hour heavy": {
-      "total_kwh": 26.58,
-      "peak_share": 0.41,
-      "morning_share": 0.17,
-      "night_share": 0.09,
-      "max_hour_kwh": 3.28,
-      "days": 356,
-      "share_%": 25.1
-    },
-    "Low consumption": {
-      "total_kwh": 14.87,
-      "peak_share": 0.2,
-      "morning_share": 0.17,
-      "night_share": 0.25,
-      "max_hour_kwh": 1.64,
-      "days": 225,
-      "share_%": 15.9
-    },
-    "High consumption": {
-      "total_kwh": 39.69,
-      "peak_share": 0.31,
-      "morning_share": 0.15,
-      "night_share": 0.11,
-      "max_hour_kwh": 4.11,
-      "days": 277,
-      "share_%": 19.5
+      "total_kwh": 25.99,
+      "peak_share": 0.43,
+      "morning_share": 0.19,
+      "night_share": 0.1,
+      "max_hour_kwh": 3.34,
+      "days": 337,
+      "share_%": 23.8
     },
     "Moderate consumption": {
-      "total_kwh": 23.82,
+      "total_kwh": 25.34,
       "peak_share": 0.29,
-      "morning_share": 0.26,
-      "night_share": 0.1,
-      "max_hour_kwh": 2.49,
-      "days": 560,
-      "share_%": 39.5
+      "morning_share": 0.22,
+      "night_share": 0.11,
+      "max_hour_kwh": 2.66,
+      "days": 586,
+      "share_%": 41.3
+    },
+    "High consumption": {
+      "total_kwh": 42.13,
+      "peak_share": 0.31,
+      "morning_share": 0.16,
+      "night_share": 0.11,
+      "max_hour_kwh": 4.09,
+      "days": 222,
+      "share_%": 15.7
+    },
+    "Low consumption": {
+      "total_kwh": 15.32,
+      "peak_share": 0.18,
+      "morning_share": 0.21,
+      "night_share": 0.2,
+      "max_hour_kwh": 1.75,
+      "days": 273,
+      "share_%": 19.3
     }
   },
-  "note": "K = 4 chosen for the product; silhouette scores (0.22-0.28) show weak cluster separation. Segments describe a continuum of daily usage. Trained on French household data (UCI), not validated for Pakistani households."
+  "note": "K = 4 chosen for the product. Days are clustered on total daily kWh and the share of usage between 18:00 and 22:59, so segment names match what the features measure. Trained on French household data (UCI), not validated for Pakistani households."
 }
