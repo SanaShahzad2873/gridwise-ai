@@ -20,3 +20,5 @@ dist/
 # Editor / OS
 .vscode/
 .DS_Store
+
+backend/app/data/uploads/
