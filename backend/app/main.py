@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.routes import anomalies, forecast, health
+from app.api.routes import analytics, anomalies, forecast, health
 from app.core.config import settings
 from app.services.model_registry import get_registry
 
@@ -33,3 +33,4 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(forecast.router)
 app.include_router(anomalies.router)
+app.include_router(analytics.router)
