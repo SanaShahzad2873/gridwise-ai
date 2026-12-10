@@ -75,6 +75,7 @@ def get_consumption(days: int) -> dict:
     points, peak_hour = _hourly_profile(window)
     calendar_days = (end - start).days + 1
 
+    prof = reg.cluster_config["profiles"]
     grouped = f.groupby("segment")
     segments = [
         {
@@ -82,6 +83,9 @@ def get_consumption(days: int) -> dict:
             "days": int(len(g)),
             "avg_total_kwh": round(float(g["total_kwh"].mean()), 2),
             "avg_peak_share_pct": round(float(g["peak_share"].mean() * 100), 1),
+            "training_avg_total_kwh": round(float(prof[name]["total_kwh"]), 2),
+            "training_peak_share_pct": round(float(prof[name]["peak_share"]) * 100, 1),
+            "training_night_share_pct": round(float(prof[name]["night_share"]) * 100, 1),
         }
         for name, g in grouped
     ]
@@ -100,10 +104,11 @@ def get_consumption(days: int) -> dict:
         "weekend_definition": WEEKEND_DEFINITION,
         "peak_hour": peak_hour,
         "segments": segments,
-        "segmentation_note": (
-            f"Segments are named from cluster statistics (k=4). Cluster separation is weak "
-            f"(silhouette {sil}), so they describe a continuum of daily usage rather than "
-            "clearly distinct kinds of days."
+    "segmentation_note": (
+            "Segments are named from cluster statistics (k=4) learned on 2006 to June 2009 data. "
+            "They describe the shape of a day (when usage happens) as well as its size, so a "
+            "day's label may not match its total kWh. "
+            f"Cluster separation is weak (silhouette {sil}); treat segments as a rough guide."
         ),
         "disclaimer": DISCLAIMER,
     }

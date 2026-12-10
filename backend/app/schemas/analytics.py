@@ -21,7 +21,9 @@ class SegmentSummary(BaseModel):
     days: int
     avg_total_kwh: float
     avg_peak_share_pct: float
-
+    training_avg_total_kwh: float
+    training_peak_share_pct: float
+    training_night_share_pct: float
 
 class ConsumptionResponse(BaseModel):
     data_source: str
