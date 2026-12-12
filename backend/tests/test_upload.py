@@ -101,3 +101,9 @@ def test_delete_flow_and_id_validation():
         assert client.delete(f"/api/upload/{body['dataset_id']}").status_code == 200
         assert client.delete(f"/api/upload/{body['dataset_id']}").status_code == 404
         assert client.delete("/api/upload/not-a-valid-id").status_code == 422
+
+def test_blank_optional_columns_are_ignored():
+    with TestClient(app) as client:
+        r = _post(client, _hourly(), timestamp_column="  ", value_column="")
+    assert r.status_code == 200
+    _cleanup(r.json())

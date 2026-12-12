@@ -16,6 +16,9 @@ def upload_csv(
     timestamp_column: Optional[str] = Form(None),
     value_column: Optional[str] = Form(None),
 ):
+    timestamp_column = (timestamp_column or "").strip() or None
+    value_column = (value_column or "").strip() or None
+
     if not (file.filename or "").lower().endswith(".csv"):
         raise HTTPException(status_code=415, detail="Please upload a .csv file.")
     raw = file.file.read(MAX_BYTES + 1)
