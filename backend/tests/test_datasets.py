@@ -11,10 +11,11 @@ PROFILE = np.array([
 SPIKES = ["2026-06-10 03:00", "2026-06-15 11:00", "2026-06-22 04:00"]
 
 
-def _household(days, spikes=()):
+def _household(days, spikes=(), trend=0.0):
     idx = pd.date_range("2026-05-01", periods=days * 24, freq="h")
     rng = np.random.default_rng(1)
-    kwh = PROFILE[idx.hour] * rng.lognormal(0.0, 0.1, len(idx))
+    growth = 1 + trend * (np.arange(len(idx)) / 24)
+    kwh = PROFILE[idx.hour] * growth * rng.lognormal(0.0, 0.1, len(idx))
     for t in spikes:
         kwh[idx.get_loc(pd.Timestamp(t))] *= 4
     return pd.DataFrame({"timestamp": idx, "kwh": kwh.round(3)})
@@ -27,14 +28,16 @@ def _upload(client, df):
     return r.json()["dataset_id"]
 
 
+def _detect(client, ds, **extra):
+    body = {"level": "balanced", "days": 30, "dataset_id": ds, **extra}
+    return client.post("/api/detect/anomalies", json=body)
+
+
 def test_injected_spikes_are_found_in_uploaded_data():
     with TestClient(app) as client:
         ds = _upload(client, _household(60, SPIKES))
         try:
-            r = client.post(
-                "/api/detect/anomalies",
-                json={"level": "balanced", "days": 30, "dataset_id": ds},
-            )
+            r = _detect(client, ds)
         finally:
             client.delete(f"/api/upload/{ds}")
     assert r.status_code == 200
@@ -45,6 +48,21 @@ def test_injected_spikes_are_found_in_uploaded_data():
     assert body["synthetic_test"] is None
     assert body["dataset_id"] == ds
     assert "your own" in body["method"]
+
+
+def test_rising_usage_does_not_flood_alerts():
+    with TestClient(app) as client:
+        ds = _upload(client, _household(60, SPIKES, trend=0.004))
+        try:
+            r = _detect(client, ds)
+        finally:
+            client.delete(f"/api/upload/{ds}")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["anomaly_count"] / body["hours_checked"] < 0.12
+    found = {a["timestamp"][:16] for a in body["anomalies"]}
+    for t in SPIKES:
+        assert t.replace(" ", "T") in found
 
 
 def test_uploaded_data_needs_enough_history():
