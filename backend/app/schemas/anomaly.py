@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 class AnomalyRequest(BaseModel):
     level: Literal["low", "balanced", "high"] = "balanced"
     days: int = Field(30, ge=1, le=90)  # how many recent days to scan
-    mode: Literal["demo"] = "demo"
+    dataset_id: Optional[str] = None  # None = demo data
 
 
 class AnomalyItem(BaseModel):
@@ -25,8 +25,11 @@ class AnomalyResponse(BaseModel):
     level: str
     threshold_percentile: int
     data_source: str
+    dataset_id: Optional[str] = None
+    method: str
     window_start: datetime
     window_end: datetime
+    days_scanned: int
     hours_checked: int
     anomaly_count: int
     spike_count: int

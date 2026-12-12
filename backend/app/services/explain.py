@@ -86,7 +86,8 @@ def explain_forecast(
         "summary": " ".join(parts),
         "note": NOTE,
     }
-def explain_anomaly(timestamp, kwh: float, expected: float, dayofweek: int) -> str:
+def explain_anomaly(timestamp, kwh: float, expected: float, dayofweek: int,
+                    basis: str = "this day and hour") -> str:
     """Plain-language description of an unusual hour (only facts from the data)."""
     if kwh >= expected:
         factor, word = kwh / expected, "higher"
@@ -94,6 +95,6 @@ def explain_anomaly(timestamp, kwh: float, expected: float, dayofweek: int) -> s
         factor, word = expected / max(kwh, 0.001), "lower"
     return (
         f"{timestamp:%d %b %Y, %H:%M} ({DAYS[int(dayofweek)]}): usage was {kwh:.2f} kWh, "
-        f"while this day and hour typically see {expected:.2f} kWh. "
+        f"while {basis} typically see {expected:.2f} kWh. "
         f"That is about {factor:.1f}x {word} than typical."
     )
